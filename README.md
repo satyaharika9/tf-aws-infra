@@ -3,10 +3,7 @@
 ## Installation
 
 1. Clone the repository:
-   ```bash
-   git clone https://github.com/desaihir/tf-aws-infra.git
-   cd tf-aws-infra
-   ```
+
 
 2. Configure your AWS credentials using the AWS CLI:
    ```bash
