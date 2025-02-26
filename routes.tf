@@ -1,6 +1,6 @@
 # Private Route Table
 resource "aws_route_table" "private_route_table" {
-  vpc_id = aws_vpc.cloud_vpc.id  
+  vpc_id = aws_vpc.cloud_vpc.id
   tags = {
     Name = "${var.vpc_name}_private_route_table"
   }
@@ -15,7 +15,7 @@ resource "aws_route_table_association" "private_route_table_association" {
 
 # Public Route Table
 resource "aws_route_table" "public_route_table" {
-  vpc_id = aws_vpc.cloud_vpc.id  
+  vpc_id = aws_vpc.cloud_vpc.id
   tags = {
     Name = "${var.vpc_name}_public_route_table"
   }
