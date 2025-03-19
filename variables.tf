@@ -58,5 +58,44 @@ variable "app_port" {
   type        = number
   default     = 3000
 }
+variable "db_storage_size" {
+  description = "Db storage size"
+  type        = number
+  default     = 20
+}
+
+variable "db_engine" {
+  description = "DB engine for RDS"
+  type        = string
+  default     = "postgres"
+}
 
 
+variable "db_engine_version" {
+  description = "DB engine version for RDS"
+  type        = string
+  default     = "17"
+}
+
+variable "db_password" {
+  type        = string
+  description = "database password"
+  default     = ""
+}
+
+variable "db_name" {
+  type        = string
+  description = "database name"
+  default     = "dbname"
+}
+
+variable "db_username" {
+  type        = string
+  description = "database user name"
+  default     = "postgres"
+}
+
+variable "bucket_name" {
+  type  = string
+  default = "abc"  
+}
