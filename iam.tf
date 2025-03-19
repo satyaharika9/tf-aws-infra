@@ -22,7 +22,7 @@ resource "aws_iam_policy" "s3_access_policy" {
     Statement = [{
       Effect   = "Allow"
       Action   = ["s3:PutObject", "s3:GetObject", "s3:DeleteObject"]
-      Resource = ["arn:aws:s3:::${aws_s3_bucket.app_bucket.id}","arn:aws:s3:::${aws_s3_bucket.app_bucket.id}/*"]
+      Resource = ["arn:aws:s3:::${aws_s3_bucket.app_bucket.id}", "arn:aws:s3:::${aws_s3_bucket.app_bucket.id}/*"]
     }]
   })
 }

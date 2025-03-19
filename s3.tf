@@ -1,6 +1,6 @@
 resource "aws_s3_bucket" "app_bucket" {
-  bucket = "s3-bucket-${uuid()}"
-  force_destroy = true 
+  bucket        = "s3-bucket-${uuid()}"
+  force_destroy = true
   tags = {
     Name = "S3 bucket"
   }
@@ -38,11 +38,11 @@ resource "aws_s3_bucket_server_side_encryption_configuration" "encryption" {
 }
 
 resource "aws_s3_bucket_public_access_block" "s3_public_access" {
-  bucket = aws_s3_bucket.app_bucket.id  
+  bucket = aws_s3_bucket.app_bucket.id
 
-  block_public_acls       = true  
-  block_public_policy     = true  
-  ignore_public_acls      = true   
-  restrict_public_buckets = true   # Completely disables public access
+  block_public_acls       = true
+  block_public_policy     = true
+  ignore_public_acls      = true
+  restrict_public_buckets = true # Completely disables public access
 }
 

@@ -96,6 +96,6 @@ variable "db_username" {
 }
 
 variable "bucket_name" {
-  type  = string
-  default = "abc"  
+  type    = string
+  default = "abc"
 }
