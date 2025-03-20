@@ -3,8 +3,8 @@ resource "aws_db_parameter_group" "postgres_parameter_group" {
   family = "postgres17"
 
   parameter {
-    name  = "rds.force_ssl"
-    value = "0"
+    name         = "rds.force_ssl"
+    value        = "0"
     apply_method = "pending-reboot"
   }
 }

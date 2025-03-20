@@ -104,6 +104,6 @@ variable "aws_key" {
   type = string
 }
 
-variable "secret_key"{
+variable "secret_key" {
   type = string
 }
