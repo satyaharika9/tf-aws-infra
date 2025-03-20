@@ -14,7 +14,7 @@ resource "aws_instance" "web" {
 
     # Write environment variables dynamically from Terraform
     cat <<EOT > /opt/webapp/.env
-    DB_HOST=${aws_db_instance.rds_db_instance.address}
+    HOST=${aws_db_instance.rds_db_instance.address}
     DATABASE=${var.db_name}
     USERNAME=${var.db_username}
     PASSWORD=${var.db_password}
@@ -22,6 +22,8 @@ resource "aws_instance" "web" {
     APPORT=${var.app_port}
     AWS_BUCKET_NAME=${aws_s3_bucket.app_bucket.bucket}
     AWS_REGION=${var.region}
+    AWS_KEY=${var.aws_key}
+    AWS_SECRET_KEY=${var.secret_key}
     EOT
 
     # Set correct permissions

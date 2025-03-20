@@ -17,7 +17,10 @@ resource "aws_s3_bucket_lifecycle_configuration" "lifecycle" {
   bucket = aws_s3_bucket.app_bucket.id
 
   rule {
-    id     = "transition_rule"
+    id = "transition_rule"
+    filter {
+      prefix = "logs/"
+    }
     status = "Enabled"
 
     transition {
