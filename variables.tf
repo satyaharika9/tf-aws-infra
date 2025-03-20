@@ -99,3 +99,11 @@ variable "bucket_name" {
   type    = string
   default = "abc"
 }
+
+variable "aws_key" {
+  type = string
+}
+
+variable "secret_key"{
+  type = string
+}
