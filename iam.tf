@@ -39,3 +39,13 @@ resource "aws_iam_instance_profile" "ec2_instance_profile" {
   role = aws_iam_role.ec2_role.name
 }
 
+data "aws_iam_policy" "cloudwatch_policy" {
+  name = "CloudWatchAgentServerPolicy"
+}
+
+resource "aws_iam_policy_attachment" "policy_role_attach_cloudwatch" {
+  name       = "policy_role_attach_cloudwatch"
+  roles      = [aws_iam_role.ec2_role.name]
+  policy_arn = data.aws_iam_policy.cloudwatch_policy.arn
+}
+

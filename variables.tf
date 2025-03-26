@@ -100,10 +100,10 @@ variable "bucket_name" {
   default = "abc"
 }
 
-variable "aws_key" {
-  type = string
-}
+# variable "aws_key" {
+#   type = string
+# }
 
-variable "secret_key" {
-  type = string
-}
+# variable "secret_key" {
+#   type = string
+# }

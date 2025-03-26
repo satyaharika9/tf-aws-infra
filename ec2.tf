@@ -22,21 +22,26 @@ resource "aws_instance" "web" {
     APPORT=${var.app_port}
     AWS_BUCKET_NAME=${aws_s3_bucket.app_bucket.bucket}
     AWS_REGION=${var.region}
-    AWS_KEY=${var.aws_key}
-    AWS_SECRET_KEY=${var.secret_key}
+    
     EOT
 
-    # Set correct permissions
+    # Set correct permissions                                    
     chown csye6225:csye6225 /opt/webapp/.env
     chmod 640 /opt/webapp/.env
 
+    # creating log file to store logs from CloudWatch
+    sudo touch /var/log/webapp.log
+    sudo chown csye6225:csye6225 /var/log/webapp.log
+    sudo chmod 644 /var/log/webapp.log
+
+    # starting CloudWatch agent
+    sudo /opt/aws/amazon-cloudwatch-agent/bin/amazon-cloudwatch-agent-ctl -a fetch-config -m ec2 -s -c file:/opt/aws/amazon-cloudwatch-agent/etc/amazon-cloudwatch-agent.json
+    
     # Restart web application to apply the new configuration
     sleep 60
     sudo systemctl restart webapp.service
 
-    echo ".env file created and secured."
   EOF
-
   root_block_device {
     volume_size           = 25
     volume_type           = "gp2"
