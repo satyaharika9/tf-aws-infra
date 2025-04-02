@@ -10,26 +10,12 @@ resource "aws_security_group" "application_security_group" {
     cidr_blocks = ["0.0.0.0/0"] # Allow SSH access from anywhere
   }
 
-  ingress {
-    from_port   = 80
-    to_port     = 80
-    protocol    = "tcp"
-    cidr_blocks = ["0.0.0.0/0"] # Allow HTTP access from anywhere
-  }
-
-  ingress {
-    from_port   = 443
-    to_port     = 443
-    protocol    = "tcp"
-    cidr_blocks = ["0.0.0.0/0"] # Allow HTTPS access from anywhere
-  }
-
   # Allow application port access
   ingress {
-    from_port   = 3000
-    to_port     = 3000
-    protocol    = "tcp"
-    cidr_blocks = ["0.0.0.0/0"]
+    from_port       = 3000
+    to_port         = 3000
+    protocol        = "tcp"
+    security_groups = [aws_security_group.load_balancer_security.id]
   }
 
   # Egress rule: Allow all outbound traffic

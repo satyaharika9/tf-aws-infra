@@ -107,3 +107,144 @@ variable "bucket_name" {
 # variable "secret_key" {
 #   type = string
 # }
+
+variable "asg_desired_capacity" {
+  description = "Desired number of EC2 instances in the Auto Scaling Group"
+  type        = number
+  default     = 1
+}
+
+variable "asg_max_size" {
+  description = "Maximum number of EC2 instances"
+  type        = number
+  default     = 5
+}
+
+variable "asg_min_size" {
+  description = "Minimum number of EC2 instances"
+  type        = number
+  default     = 3
+}
+
+variable "asg_health_check_type" {
+  description = "Health check type for ASG (EC2 or ELB)"
+  type        = string
+  default     = "EC2"
+}
+
+variable "asg_health_check_grace_period" {
+  description = "Time for grace period before health checks"
+  type        = number
+  default     = 60
+}
+
+variable "asg_termination_policy" {
+  description = "Termination policy for ASG (e.g., OldestInstance)"
+  type        = string
+  default     = "OldestInstance"
+}
+
+# variable "ssh_key_name" {
+#   type        = string
+#   description = "ssh key name"
+#   default     = "xxx"
+
+# }
+
+variable "asg_cool_down" {
+  type        = number
+  description = "cool down value"
+  default     = 60
+}
+
+variable "lb_target_protocol" {
+  type    = string
+  default = "HTTP"
+}
+
+variable "health_check_path" {
+  type    = string
+  default = "/"
+}
+
+variable "health_check_interval" {
+  type    = number
+  default = 30
+}
+
+variable "health_check_timeout" {
+  type    = number
+  default = 5
+}
+
+variable "health_check_healthy_threshold" {
+  type    = number
+  default = 2
+}
+
+variable "health_check_unhealthy_threshold" {
+  type    = number
+  default = 2
+}
+
+variable "health_check_matcher" {
+  type    = string
+  default = "200"
+}
+
+variable "listener_port" {
+  type    = number
+  default = 80
+}
+
+variable "listener_protocol" {
+  type    = string
+  default = "tcp"
+}
+
+variable "domain_name" {
+  type    = string
+  default = "dev.harikapanangipalli.me"
+}
+
+variable "record_type" {
+  type    = string
+  default = "A"
+
+}
+
+variable "cpu_high_threshold" {
+  type        = number
+  default     = 8
+  description = "CPU threshold (%) to trigger scale up"
+}
+
+variable "cpu_high_evaluation_periods" {
+  type        = number
+  default     = 1
+  description = "Number of periods to evaluate before scaling up"
+}
+
+variable "cpu_high_period" {
+  type        = number
+  default     = 60
+  description = "The period in seconds over which CPU is evaluated for high alarm"
+}
+
+variable "cpu_low_threshold" {
+  type        = number
+  default     = 6
+  description = "CPU threshold (%) to trigger scale down"
+}
+
+variable "cpu_low_evaluation_periods" {
+  type        = number
+  default     = 1
+  description = "Number of periods to evaluate before scaling down"
+}
+
+variable "cpu_low_period" {
+  type        = number
+  default     = 60
+  description = "The period in seconds over which CPU is evaluated for low alarm"
+}
