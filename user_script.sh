@@ -4,6 +4,18 @@ echo "Setting up .env file..."
 # Remove any existing .env file
 rm -f /opt/webapp/.env
 
+SECRET_STRING=$(aws secretsmanager get-secret-value \
+  --region "${AWS_REGION}" \
+  --secret-id "${SECRET_ID}" \
+  --query SecretString \
+  --output text)
+
+
+# Parse values
+USERNAME=$(echo $SECRET_STRING | jq -r '.username')
+PASSWORD=$(echo $SECRET_STRING | jq -r '.password')
+
+
 # Write environment variables to .env file
 cat <<EOT > /opt/webapp/.env
 HOST=${HOST}

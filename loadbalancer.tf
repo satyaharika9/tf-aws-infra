@@ -29,3 +29,4 @@ resource "aws_security_group" "load_balancer_security" {
     Name = "load balancer"
   }
 }
+
