@@ -15,7 +15,7 @@ resource "aws_db_instance" "rds_db_instance" {
   vpc_security_group_ids = [aws_security_group.db_sg.id]
 
   storage_encrypted = true
-  kms_key_id = aws_kms_key.rds_key.arn
+  kms_key_id        = aws_kms_key.rds_key.arn
 
 }
 
@@ -29,8 +29,8 @@ resource "aws_db_subnet_group" "private_subnet_group" {
 }
 
 resource "random_password" "rds_password" {
-  length  = 16
-  special = true
+  length           = 16
+  special          = true
   override_special = "!#$%^&*()-_=+[]{}<>?~" # allowed 
 }
 
@@ -45,7 +45,7 @@ resource "aws_secretsmanager_secret" "rds_password_secret" {
 }
 
 resource "aws_secretsmanager_secret_version" "rds_password_version" {
-  secret_id     = aws_secretsmanager_secret.rds_password_secret.id
+  secret_id = aws_secretsmanager_secret.rds_password_secret.id
   secret_string = jsonencode({
     username = var.db_username
     password = random_password.rds_password.result

@@ -80,7 +80,7 @@ resource "aws_kms_key" "s3_kms_key" {
         Principal = {
           AWS = "arn:aws:iam::${var.user_account_id}:root"
         },
-        Action = "kms:*",
+        Action   = "kms:*",
         Resource = "*"
       },
       {

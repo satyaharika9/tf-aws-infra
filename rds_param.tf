@@ -12,7 +12,7 @@ resource "aws_db_parameter_group" "postgres_parameter_group" {
 resource "aws_kms_key" "rds_key" {
   description              = "KMS key for RDS encryption"
   deletion_window_in_days  = 20
-  rotation_period_in_days = 90
+  rotation_period_in_days  = 90
   customer_master_key_spec = "SYMMETRIC_DEFAULT"
   enable_key_rotation      = true
   multi_region             = true

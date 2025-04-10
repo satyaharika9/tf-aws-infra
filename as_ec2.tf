@@ -2,7 +2,7 @@ resource "aws_launch_template" "webapp_launch_template" {
   name_prefix   = "webapp-template"
   image_id      = var.custom_ami
   instance_type = var.instance_type
-  
+
 
   vpc_security_group_ids = [
     aws_security_group.application_security_group.id
@@ -22,7 +22,7 @@ resource "aws_launch_template" "webapp_launch_template" {
     APPORT          = var.app_port,
     AWS_BUCKET_NAME = aws_s3_bucket.app_bucket.bucket,
     AWS_REGION      = var.region
-    SECRET_ID = aws_secretsmanager_secret.rds_password_secret.name
+    SECRET_ID       = aws_secretsmanager_secret.rds_password_secret.name
   }))
 
   block_device_mappings {
@@ -32,8 +32,8 @@ resource "aws_launch_template" "webapp_launch_template" {
       volume_size           = 25
       volume_type           = "gp2"
       delete_on_termination = true
-      kms_key_id = aws_kms_key.ec2_kms_key.arn
-      encrypted = true
+      kms_key_id            = aws_kms_key.ec2_kms_key.arn
+      encrypted             = true
 
     }
   }

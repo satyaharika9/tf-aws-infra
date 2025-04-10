@@ -1,9 +1,9 @@
 resource "aws_kms_key" "secrets_kms_key" {
-  description              = "KMS key for encrypting secrets"
-  deletion_window_in_days  = 10
+  description             = "KMS key for encrypting secrets"
+  deletion_window_in_days = 10
   rotation_period_in_days = 90
-  enable_key_rotation      = true
-  multi_region             = true
+  enable_key_rotation     = true
+  multi_region            = true
   tags = {
     Name = "Secrets Manager KMS Key"
   }
@@ -12,16 +12,16 @@ resource "aws_kms_key" "secrets_kms_key" {
     Version = "2012-10-17",
     Statement = [
       {
-        Sid = "AllowRootAccess",
+        Sid    = "AllowRootAccess",
         Effect = "Allow",
         Principal = {
           AWS = "arn:aws:iam::${var.user_account_id}:root"
         },
-        Action = "kms:*",
+        Action   = "kms:*",
         Resource = "*"
       },
       {
-        Sid = "AllowSecretsManagerUse",
+        Sid    = "AllowSecretsManagerUse",
         Effect = "Allow",
         Principal = {
           Service = "secretsmanager.amazonaws.com"
@@ -36,7 +36,7 @@ resource "aws_kms_key" "secrets_kms_key" {
         Resource = "*"
       },
       {
-        Sid = "AllowSecretsManagerGrant",
+        Sid    = "AllowSecretsManagerGrant",
         Effect = "Allow",
         Principal = {
           Service = "secretsmanager.amazonaws.com"
@@ -49,12 +49,12 @@ resource "aws_kms_key" "secrets_kms_key" {
         Resource = "*",
         Condition = {
           Bool = {
-            "kms:GrantIsForAWSResource": true
+            "kms:GrantIsForAWSResource" : true
           }
         }
       },
       {
-        Sid = "AllowUserAccess",
+        Sid    = "AllowUserAccess",
         Effect = "Allow",
         Principal = {
           AWS = "arn:aws:iam::${var.user_account_id}:user/${var.iam_user}"
