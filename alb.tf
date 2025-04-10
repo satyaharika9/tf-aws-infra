@@ -9,3 +9,8 @@ resource "aws_lb" "webapp_alb" {
     Name = "${var.profile}-webapp-alb"
   }
 }
+# data "aws_acm_certificate" "issued" {
+#   count    = var.profile == "dev" ? 1 : 0
+#   domain   = var.domain_name
+#   statuses = ["ISSUED"]
+# }

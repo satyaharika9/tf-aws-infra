@@ -248,3 +248,15 @@ variable "cpu_low_period" {
   default     = 60
   description = "The period in seconds over which CPU is evaluated for low alarm"
 }
+
+variable "user_account_id"{
+  type    = string
+  description = "account id of using account (currently set to dev)"
+  default = "577638367891"
+}
+
+variable "iam_user" {
+  type    = string
+  description = "iam user"
+  
+}

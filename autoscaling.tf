@@ -1,5 +1,5 @@
 resource "aws_autoscaling_group" "webapp_asg" {
-  name_prefix         = "${var.profile}-asg-"
+  name_prefix         = "${var.profile}-asg"
   desired_capacity    = var.asg_desired_capacity
   max_size            = var.asg_max_size
   min_size            = var.asg_min_size
@@ -13,7 +13,7 @@ resource "aws_autoscaling_group" "webapp_asg" {
 
   tag {
     key                 = "Name"
-    value               = "${var.profile}-webapp-auto-scaling"
+    value               = "${var.profile}-webapp"
     propagate_at_launch = true
   }
 
