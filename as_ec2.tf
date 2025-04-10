@@ -80,6 +80,7 @@ resource "aws_kms_key" "ec2_kms_key" {
             "Action": "kms:*",
             "Resource": "*"
         },
+
         {
             "Sid": "AllowEC2InstanceRole",
             "Effect": "Allow",

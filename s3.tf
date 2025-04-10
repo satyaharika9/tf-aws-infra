@@ -66,6 +66,7 @@ resource "aws_kms_key" "s3_kms_key" {
   customer_master_key_spec = "SYMMETRIC_DEFAULT"
   enable_key_rotation      = true
   multi_region             = true
+
   tags = {
     Name = "S3 KMS Key"
   }
@@ -74,70 +75,93 @@ resource "aws_kms_key" "s3_kms_key" {
     Version = "2012-10-17",
     Id      = "key-s3-scope",
     Statement = [
+      # Allow root user full access
       {
-        Sid    = "AllowRootAccount",
-        Effect = "Allow",
-        Principal = {
-          AWS = "arn:aws:iam::${var.user_account_id}:root"
+        Sid : "AllowRootAccount",
+        Effect : "Allow",
+        Principal : {
+          AWS : "arn:aws:iam::${var.user_account_id}:root"
         },
-        Action   = "kms:*",
-        Resource = "*"
+        Action : "kms:*",
+        Resource : "*"
       },
+
+      # Allow developer or IAM user to rotate keys
       {
-        Sid    = "AllowUserRotationAccess",
-        Effect = "Allow",
-        Principal = {
-          AWS = "arn:aws:iam::${var.user_account_id}:user/${var.iam_user}"
+        Sid : "AllowUserRotationAccess",
+        Effect : "Allow",
+        Principal : {
+          AWS : "arn:aws:iam::${var.user_account_id}:user/${var.iam_user}"
         },
-        Action = [
+        Action : [
           "kms:GetKeyRotationStatus",
           "kms:DescribeKey",
           "kms:GetKeyPolicy",
           "kms:EnableKeyRotation",
           "kms:DisableKeyRotation",
-          # "kms:DescribeKey",
-          # "kms:GetKeyRotationStatus",
-          # "kms:GetKeyPolicy",
           "kms:ListKeys",
           "kms:ListAliases",
           "kms:ListResourceTags"
         ],
-        Resource = "*"
+        Resource : "*"
       },
       {
-        Sid    = "AllowS3Usage",
-        Effect = "Allow",
-        Principal = {
-          Service = "s3.amazonaws.com"
+        "Sid" : "AllowEC2RoleToUseKMSForS3",
+        "Effect" : "Allow",
+        "Principal" : {
+          "AWS" : "arn:aws:iam::${var.user_account_id}:role/ec2_s3_access_role"
         },
-        Action = [
+        "Action" : [
           "kms:Encrypt",
           "kms:Decrypt",
           "kms:ReEncrypt*",
-          "kms:GenerateDataKey*",
+          "kms:GenerateDataKey",
+          "kms:GenerateDataKeyWithoutPlaintext",
+          "kms:DescribeKey",
+          "kms:CreateGrant"
+        ],
+        "Resource" : "*"
+      },
+
+
+      # Allow S3 service access
+      {
+        Sid : "AllowS3Usage",
+        Effect : "Allow",
+        Principal : {
+          Service : "s3.amazonaws.com"
+        },
+        Action : [
+          "kms:Encrypt",
+          "kms:Decrypt",
+          "kms:ReEncrypt*",
+          "kms:GenerateDataKey",
           "kms:DescribeKey"
         ],
-        Resource = "*"
+        Resource : "*"
       },
+
+      # Allow S3 to create and revoke grants
       {
-        Sid    = "AllowS3Grants",
-        Effect = "Allow",
-        Principal = {
-          Service = "s3.amazonaws.com"
+        Sid : "AllowS3Grants",
+        Effect : "Allow",
+        Principal : {
+          Service : "s3.amazonaws.com"
         },
-        Action = [
+        Action : [
           "kms:CreateGrant",
           "kms:ListGrants",
           "kms:RevokeGrant"
         ],
-        Resource = "*",
-        Condition = {
-          Bool = {
-            "kms:GrantIsForAWSResource" = true
+        Resource : "*",
+        Condition : {
+          Bool : {
+            "kms:GrantIsForAWSResource" : true
           }
         }
       }
     ]
   })
 }
+
 
