@@ -194,12 +194,12 @@ variable "health_check_matcher" {
 
 variable "listener_port" {
   type    = number
-  default = 80
+  default = 443
 }
 
 variable "listener_protocol" {
   type    = string
-  default = "tcp"
+  default = "HTTPS"
 }
 
 variable "domain_name" {
@@ -259,4 +259,10 @@ variable "iam_user" {
   type        = string
   description = "iam user"
 
+}
+
+variable "imported_cert_arn" {
+  type        = string
+  description = "arn for the SSL certificate"
+  default     = "arn:aws:acm:us-east-1:340752808564:certificate/e4f65c71-e91c-4759-8fee-1b1189c3de50"
 }
