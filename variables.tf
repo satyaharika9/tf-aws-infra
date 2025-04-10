@@ -261,8 +261,8 @@ variable "iam_user" {
 
 }
 
-variable "imported_cert_arn"{
-  type  = string
+variable "imported_cert_arn" {
+  type        = string
   description = "arn for the SSL certificate"
-  default = "arn:aws:acm:us-east-1:340752808564:certificate/e4f65c71-e91c-4759-8fee-1b1189c3de50"
+  default     = "arn:aws:acm:us-east-1:340752808564:certificate/e4f65c71-e91c-4759-8fee-1b1189c3de50"
 }
