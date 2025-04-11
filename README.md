@@ -41,3 +41,11 @@ GitHub Actions are used for Continuous Integration. Every time a pull request is
 
 - **Terraform Format**: Ensures that all Terraform files are properly formatted.
 - **Terraform Validate**: Validates the Terraform configuration.
+
+- **The command used for importing the certificate**:
+  - aws acm import-certificate \
+    --certificate fileb://demo_harikapanangipalli_me/demo_harikapanangipalli_me.crt \
+    --private-key fileb://demo_harikapanangipalli_me/demo.key \
+    --certificate-chain fileb://demo_harikapanangipalli_me/demo_harikapanangipalli_me.ca-bundle \
+    --region us-east-1 \
+    --profile demo 
